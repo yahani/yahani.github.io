@@ -3,99 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NihayaLabs</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%2712%27 fill=%27%236ED3B4%27/%3E%3Ctext x=%2720%27 y=%2728%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2722%27 text-anchor=%27middle%27 fill=%27%230E3B43%27%3EN%3C/text%3E%3C/svg%3E">
-<meta name="description" content="NihayaLabs makes small, useful Android apps and games. Home of OwlCheck and Candy Call.">
+<title>NihayaLabs: fun games and handy apps from Sri Lanka</title>
+<meta name="description" content="NihayaLabs is a tiny indie studio in Sri Lanka making fun games and handy everyday apps: Candy Call, Tap &amp; Chip and OwlCheck. All free.">
+<meta name="theme-color" content="#2EC4B6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://yahani.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yahani.github.io/">
+<meta property="og:title" content="NihayaLabs">
+<meta property="og:description" content="Fun games and handy everyday apps from a tiny indie studio in Sri Lanka. All free.">
+<meta property="og:image" content="https://yahani.github.io/img/nihayalabs-logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap">
 <style>
-  /* NihayaLabs house colours: deep teal and mint. Each app card carries its own app colours. */
+  /* NihayaLabs brand: teal, yellow, navy and white, Poppins, rounded tiles. */
   :root {
-    --brand: #0E3B43; --brand-ink: #F3FAF8; --mint: #6ED3B4; --mint-dark: #1F7A64;
-    --paper: #F5F8F7; --ink: #15211F; --muted: #56635F; --rule: #DCE5E2; --card: #FFFFFF;
+    --teal: #2EC4B6; --yellow: #FFD23F; --navy: #1B1B2F;
+    --paper: #FFFFFF; --ink: #1B1B2F; --muted: #55566B; --rule: #DDE7E6; --link: #0B6E65;
+    --btn: #1B1B2F; --btn-ink: #FFD23F;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --paper: #0A1A1D; --ink: #EAF3F0; --muted: #A9B8B4; --rule: #1F3A3F; --card: #10272B; --mint-dark: #6ED3B4; }
+    :root { --paper: #14141F; --ink: #F3F5F7; --muted: #B4B7C6; --rule: #2F3044; --link: #5FD9CD;
+            --btn: #FFD23F; --btn-ink: #1B1B2F; }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--paper); color: var(--ink);
-         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  header { background: var(--brand); color: var(--brand-ink); padding: 44px 16px 38px; }
-  header .wrap, main, footer { max-width: 720px; margin: 0 auto; }
-  .logo { display: flex; align-items: center; gap: 12px; }
-  .mark { width: 40px; height: 40px; border-radius: 12px; background: var(--mint);
-          display: grid; place-items: center; color: var(--brand); font-weight: 800; font-size: 22px; }
-  header h1 { margin: 0; font-size: 32px; letter-spacing: -0.01em; }
-  header p { margin: 10px 0 0; color: var(--mint); }
-  main { padding: 12px 16px 40px; }
-  h2 { margin: 32px 0 14px; font-size: 21px; }
-  .apps { display: grid; gap: 16px; }
+         font: 400 17px/1.6 Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; box-shadow: 0 0 0 3px var(--navy); }
 
-  /* One .app card per app; set --accent, --accent-ink and --accent-text for its colours. */
-  .app { display: flex; gap: 18px; align-items: flex-start; background: var(--card);
-         border: 1px solid var(--rule); border-top: 5px solid var(--accent); border-radius: 18px; padding: 20px; }
-  .app img { width: 84px; height: 84px; border-radius: 20px; flex: none; }
-  .app h3 { margin: 0; font-size: 20px; }
-  .tag { margin: 2px 0 8px; color: var(--accent-text); font-weight: 600; }
-  .app p { margin: 0 0 12px; }
-  .status { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px;
-            border-radius: 999px; background: var(--accent); color: var(--accent-ink); margin-bottom: 10px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-  .app a { color: var(--accent-text); }
-  #owlcheck  { --accent: #F4A261; --accent-ink: #14213D; --accent-text: #8A4B16; }
-  #candycall { --accent: #D81B60; --accent-ink: #FFFFFF; --accent-text: #B0124C; }
-  @media (prefers-color-scheme: dark) {
-    #owlcheck  { --accent-text: #F4A261; }
-    #candycall { --accent-text: #FF7AA8; }
+  /* Hero: the logo's four tiles, with an app in each white one. Teal in light and dark. */
+  .hero { background: var(--teal); color: var(--navy); padding: 28px 0 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+  .brand svg { width: 34px; height: 34px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; margin-top: 44px; }
+  .hero h1 { font-size: clamp(36px, 5.6vw, 60px); font-weight: 700; }
+  .hero p { margin-top: 18px; font-size: 19px; font-weight: 500; max-width: 30em; }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: 100%; max-width: 380px; justify-self: center; }
+  .tile { aspect-ratio: 1; border-radius: 25%; background: #fff; color: var(--navy); text-decoration: none;
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+          font-weight: 700; font-size: 16px; line-height: 1.2; text-align: center; transition: transform .2s ease; }
+  .tile img { width: 50%; height: auto; border-radius: 22%; display: block; }
+  .tile.more { background: var(--yellow); transform: rotate(18deg); }
+  @media (hover: hover) { .tile:hover { transform: translateY(-4px); } .tile.more:hover { transform: rotate(0); } }
+
+  /* Apps */
+  .app { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 72px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 0; }
+  .app:nth-of-type(even) .shots { order: -1; }
+  .name { display: flex; align-items: center; gap: 14px; }
+  .name img { width: 60px; height: 60px; border-radius: 22%; }
+  .app h2 { font-size: 34px; }
+  .tag { margin-top: 16px; font-size: 20px; font-weight: 500; line-height: 1.4; }
+  .app .about { margin-top: 10px; color: var(--muted); }
+  .new { margin-top: 18px; padding: 14px 18px; border-radius: 18px; background: var(--yellow); color: var(--navy); font-size: 16px; line-height: 1.5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .btn { display: inline-block; padding: 11px 22px; border-radius: 999px; border: 2px solid var(--btn);
+         background: var(--btn); color: var(--btn-ink); font-weight: 700; font-size: 16px; text-decoration: none; }
+  .btn.alt { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .small { margin-top: 16px; font-size: 15px; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 24px; border-radius: 40px; background: var(--shots); }
+  .shots img { width: 100%; height: auto; border-radius: 18px; display: block; }
+  #candycall  { --shots: #F9D77E; }
+  #tapandchip { --shots: #F3B6C4; }
+  #owlcheck   { --shots: #F4A261; }
+
+  .next { padding: 64px 0; scroll-margin-top: 0; }
+  .next h2 { font-size: 28px; }
+  .next p { margin-top: 12px; max-width: 40em; color: var(--muted); }
+
+  footer { background: var(--navy); color: #fff; padding: 40px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; }
+  footer .brand { margin-right: auto; }
+  footer a { color: var(--yellow); }
+
+  @media (max-width: 800px) {
+    .hero { padding-bottom: 52px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 32px; }
+    .tiles { max-width: 300px; gap: 14px; }
+    .tile { font-size: 14px; }
+    .app { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
+    .app:nth-of-type(even) .shots { order: 0; }
+    .shots { padding: 16px; gap: 12px; border-radius: 28px; }
+    .shots img { border-radius: 12px; }
   }
-
-  a { color: var(--mint-dark); overflow-wrap: anywhere; }
-  footer { padding: 0 16px 40px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); }
-  footer p { margin: 18px 0 0; }
-  @media (max-width: 480px) { .app { flex-direction: column; } .app img { width: 72px; height: 72px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile { transition: none; } }
 </style>
 </head>
 <body>
-<header>
+<header class="hero">
   <div class="wrap">
-    <div class="logo"><span class="mark" aria-hidden="true">N</span><h1>NihayaLabs</h1></div>
-    <p>Small, useful Android apps and games, built in Sri Lanka. OwlCheck and Candy Call are both out now on Google Play.</p>
+    <div class="brand">
+      <svg viewBox="0 0 42 42" aria-hidden="true"><g fill="#fff"><rect width="19" height="19" rx="5"/><rect x="22" width="19" height="19" rx="5"/><rect y="22" width="19" height="19" rx="5"/></g><rect x="22" y="22" width="19" height="19" rx="5" fill="#FFD23F" transform="rotate(18 31.5 31.5)"/></svg>
+      NihayaLabs
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Fun games and handy everyday apps</h1>
+        <p>Made by a tiny indie studio in Sri Lanka. All free, on Android or in your browser.</p>
+      </div>
+      <nav class="tiles" aria-label="Our apps">
+        <a class="tile" href="#candycall"><img src="img/candycall.png" alt="" width="256" height="256">Candy Call</a>
+        <a class="tile" href="#tapandchip"><img src="img/tapandchip.png" alt="" width="256" height="256">Tap &amp; Chip</a>
+        <a class="tile" href="#owlcheck"><img src="img/owlcheck.png" alt="" width="256" height="256">OwlCheck</a>
+        <a class="tile more" href="#next">More<br>coming</a>
+      </nav>
+    </div>
   </div>
 </header>
-<main>
-  <h2>Apps</h2>
-  <div class="apps">
 
-    <section class="app" id="owlcheck">
-      <img src="img/owlcheck.png" alt="OwlCheck icon">
-      <div>
-        <h3>OwlCheck</h3>
-        <p class="tag">Know the phone before you pay.</p>
-        <span class="status">Available on Google Play</span>
-        <p>Checks every part of a used phone in about three minutes: screen, touch, speakers, cameras, sensors, charging and more. Then it makes a pass/fail report you can share. English, Sinhala and Tamil.</p>
-        <div class="links">
-          <a href="https://play.google.com/store/apps/details?id=app.owlcheck">Get it on Google Play</a>
-          <a href="owlcheck-privacy/">Privacy policy</a>
-        </div>
+<main class="wrap">
+  <section class="app" id="candycall">
+    <div>
+      <div class="name"><img src="img/candycall.png" alt="" width="256" height="256"><h2>Candy Call</h2></div>
+      <p class="tag">Call a colour. Clear their line. Don't run out first.</p>
+      <p class="about">Hide your line of candies, then take turns calling colours. Play a friend on one phone, or take on Taffy, a cheeky grape gumdrop. Candy Swap, a jar puzzle with a new daily challenge, is in the same app.</p>
+      <p class="new"><strong>New: Tricky mode.</strong> Candy Swap with decoy jars and repeated colours, and its own daily puzzle.</p>
+      <div class="actions">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=app.candycall">Get it on Google Play</a>
+        <a class="btn alt" href="https://nihayalabs.itch.io/candy-call">Play in browser</a>
       </div>
-    </section>
+      <p class="small"><a href="candycall-privacy/">Candy Call privacy policy</a></p>
+    </div>
+    <div class="shots">
+      <img src="img/candycall-1.jpg" alt="A Candy Call round against Taffy, with both lines of candies" width="540" height="960">
+      <img src="img/candycall-2.jpg" alt="Tricky mode: filling five places from a tray of candy jars" width="540" height="960">
+    </div>
+  </section>
 
-    <section class="app" id="candycall">
-      <img src="img/candycall.png" alt="Candy Call icon">
-      <div>
-        <h3>Candy Call</h3>
-        <p class="tag">Call a colour. Clear their line. Don't run out first.</p>
-        <span class="status">Available on Google Play</span>
-        <p>A two-player game on one phone. Each player arranges a line of candies in secret, then you take turns calling colours to clear the other player's line. Play with a friend, or against the phone on Easy, Medium or Hard.</p>
-        <div class="links">
-          <a href="https://play.google.com/store/apps/details?id=app.candycall">Get it on Google Play</a>
-          <a href="candycall-privacy/">Privacy policy</a>
-        </div>
+  <section class="app" id="tapandchip">
+    <div>
+      <div class="name"><img src="img/tapandchip.png" alt="" width="256" height="256"><h2>Tap &amp; Chip</h2></div>
+      <p class="tag">Tap a block, watch it fly, clear the whole tower.</p>
+      <p class="about">Every block flies the way its arrow points, unless something's in the way. Bounce blocks for combos, unlock ten challenge structures, and come back for a new tower every day.</p>
+      <p class="new"><strong>New: pick your tower's personality.</strong> Trickster secretly flips a block when you're stuck and pays 20% more stars. Angel plays no tricks.</p>
+      <div class="actions">
+        <a class="btn" href="https://nihayalabs.itch.io/tap-and-chip">Play in browser</a>
       </div>
-    </section>
+      <p class="small">Android version coming soon. <a href="tapandchip-privacy/">Tap &amp; Chip privacy policy</a></p>
+    </div>
+    <div class="shots">
+      <img src="img/tapandchip-1.jpg" alt="A tall tower of arrow blocks during a six-block combo" width="540" height="960">
+      <img src="img/tapandchip-2.jpg" alt="The castle challenge, with coloured arrows" width="540" height="960">
+    </div>
+  </section>
 
-  </div>
+  <section class="app" id="owlcheck">
+    <div>
+      <div class="name"><img src="img/owlcheck.png" alt="" width="256" height="256"><h2>OwlCheck</h2></div>
+      <p class="tag">Know the phone before you pay.</p>
+      <p class="about">Buying or selling a used phone? Check its screen, touch, speakers, cameras, sensors, charging and more in about three minutes, then share a clear pass/fail report. In English, Sinhala and Tamil.</p>
+      <div class="actions">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=app.owlcheck">Get it on Google Play</a>
+      </div>
+      <p class="small"><a href="owlcheck-privacy/">OwlCheck privacy policy</a></p>
+    </div>
+    <div class="shots">
+      <img src="img/owlcheck-1.jpg" alt="An OwlCheck report with the verdict Looks good" width="540" height="960">
+      <img src="img/owlcheck-2.jpg" alt="The OwlCheck home screen" width="540" height="960">
+    </div>
+  </section>
+
+  <section class="next" id="next">
+    <h2>What's coming next</h2>
+    <p>Tap &amp; Chip is being tested on Android now. We're also asking whether people would use a tool that checks your database backups really restore. <a href="backup-check-waitlist/">See the idea and join the waitlist</a>.</p>
+  </section>
 </main>
+
 <footer>
-  <p>Contact: <a href="mailto:nihayalabs@gmail.com">nihayalabs@gmail.com</a></p>
+  <div class="wrap">
+    <div class="brand">NihayaLabs</div>
+    <a href="https://www.instagram.com/nihayalabs/">Instagram</a>
+    <a href="https://nihayalabs.itch.io/">itch.io</a>
+    <a href="mailto:nihayalabs@gmail.com">nihayalabs@gmail.com</a>
+  </div>
 </footer>
 </body>
 </html>
