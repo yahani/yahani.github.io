@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NihayaLabs: fun games and handy apps from Sri Lanka</title>
-<meta name="description" content="NihayaLabs is a tiny indie studio in Sri Lanka making fun games and handy everyday apps: Candy Call, Tap &amp; Chip, OwlCheck and Knights &amp; Co. All free.">
+<meta name="description" content="NihayaLabs is a tiny indie studio in Sri Lanka making fun games and handy everyday apps: Candy Call, Tap &amp; Chip, Knights &amp; Co., Oops, Doomsday, No Plus One and OwlCheck. All free.">
 <meta name="theme-color" content="#2EC4B6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://yahani.github.io/">
@@ -38,17 +38,17 @@
   a { color: var(--link); }
   a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; box-shadow: 0 0 0 3px var(--navy); }
 
-  /* Hero: the logo's four tiles, with an app in each white one. Teal in light and dark. */
+  /* Hero: tiles like the logo's, one per app, the last one yellow and tilted. Teal in light and dark. */
   .hero { background: var(--teal); color: var(--navy); padding: 28px 0 64px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
   .brand svg { width: 34px; height: 34px; }
   .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; margin-top: 44px; }
   .hero h1 { font-size: clamp(36px, 5.6vw, 60px); font-weight: 700; }
   .hero p { margin-top: 18px; font-size: 19px; font-weight: 500; max-width: 30em; }
-  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: 100%; max-width: 380px; justify-self: center; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 460px; justify-self: center; }
   .tile { aspect-ratio: 1; border-radius: 25%; background: #fff; color: var(--navy); text-decoration: none;
           display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-          font-weight: 700; font-size: 16px; line-height: 1.2; text-align: center; transition: transform .2s ease; }
+          font-weight: 700; font-size: 15px; line-height: 1.2; text-align: center; transition: transform .2s ease; }
   .tile img { width: 50%; height: auto; border-radius: 22%; display: block; }
   .tile.more { background: var(--yellow); transform: rotate(18deg); }
   @media (hover: hover) { .tile:hover { transform: translateY(-4px); } .tile.more:hover { transform: rotate(0); } }
@@ -56,9 +56,11 @@
   /* Apps */
   .app { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 72px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 0; }
   .app:nth-of-type(even) .shots { order: -1; }
-  .name { display: flex; align-items: center; gap: 14px; }
+  .name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
   .name img { width: 60px; height: 60px; border-radius: 22%; }
   .app h2 { font-size: 34px; }
+  .name h2 { max-width: calc(100% - 74px); }
+  .proto { padding: 3px 12px; border: 2px solid var(--ink); border-radius: 999px; font-size: 14px; font-weight: 700; }
   .tag { margin-top: 16px; font-size: 20px; font-weight: 500; line-height: 1.4; }
   .app .about { margin-top: 10px; color: var(--muted); }
   .new { margin-top: 18px; padding: 14px 18px; border-radius: 18px; background: var(--yellow); color: var(--navy); font-size: 16px; line-height: 1.5; }
@@ -73,10 +75,14 @@
   #tapandchip { --shots: #F3B6C4; }
   #owlcheck   { --shots: #F4A261; }
   #knightsandco { --shots: #A9DCCB; }
+  #noplusone  { --shots: #F2C9BC; }
+  #oopsdoomsday { --shots: #CDB4D6; }
 
   .next { padding: 64px 0; scroll-margin-top: 0; }
   .next h2 { font-size: 28px; }
-  .next p { margin-top: 12px; max-width: 40em; color: var(--muted); }
+  .next ul { margin: 16px 0 0; padding: 0; list-style: none; max-width: 42em; color: var(--muted); }
+  .next li + li { margin-top: 14px; }
+  .next strong { color: var(--ink); }
 
   footer { background: var(--navy); color: #fff; padding: 40px 0; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; }
@@ -86,8 +92,8 @@
   @media (max-width: 800px) {
     .hero { padding-bottom: 52px; }
     .hero-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 32px; }
-    .tiles { max-width: 300px; gap: 14px; }
-    .tile { font-size: 14px; }
+    .tiles { max-width: 380px; gap: 12px; }
+    .tile { font-size: 13px; gap: 6px; }
     .app { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
     .app:nth-of-type(even) .shots { order: 0; }
     .shots { padding: 16px; gap: 12px; border-radius: 28px; }
@@ -112,7 +118,9 @@
         <a class="tile" href="#candycall"><img src="img/candycall.png" alt="" width="256" height="256">Candy Call</a>
         <a class="tile" href="#tapandchip"><img src="img/tapandchip.png" alt="" width="256" height="256">Tap &amp; Chip</a>
         <a class="tile" href="#owlcheck"><img src="img/owlcheck.png" alt="" width="256" height="256">OwlCheck</a>
-        <a class="tile more" href="#knightsandco"><img src="img/knightsandco.png" alt="" width="256" height="256">Knights &amp; Co.</a>
+        <a class="tile" href="#knightsandco"><img src="img/knightsandco.png" alt="" width="256" height="256">Knights &amp; Co.</a>
+        <a class="tile" href="#noplusone"><img src="img/noplusone.png" alt="" width="256" height="256">No Plus One</a>
+        <a class="tile more" href="#oopsdoomsday"><img src="img/oopsdoomsday.png" alt="" width="256" height="256">Oops,<br>Doomsday</a>
       </nav>
     </div>
   </div>
@@ -124,7 +132,7 @@
       <div class="name"><img src="img/candycall.png" alt="" width="256" height="256"><h2>Candy Call</h2></div>
       <p class="tag">Call a colour. Clear their line. Don't run out first.</p>
       <p class="about">Hide your line of candies, then take turns calling colours. Play a friend on one phone, or take on Taffy, a cheeky grape gumdrop. Candy Swap, a jar puzzle with a new daily challenge, is in the same app.</p>
-      <p class="new"><strong>New: Tricky mode.</strong> Candy Swap with decoy jars and repeated colours, and its own daily puzzle.</p>
+      <p class="new"><strong>New: learn by playing.</strong> A short lesson opens before your first game, and the board is clearer: popped candies stay faded in the line, so you can see their order.</p>
       <div class="actions">
         <a class="btn" href="https://play.google.com/store/apps/details?id=app.candycall">Get it on Google Play</a>
         <a class="btn" href="https://apps.apple.com/app/id6849814057">Get it on the App Store</a>
@@ -133,7 +141,7 @@
       <p class="small"><a href="candycall-privacy/">Candy Call privacy policy</a></p>
     </div>
     <div class="shots">
-      <img src="img/candycall-1.jpg" alt="A Candy Call round against Taffy, with both lines of candies" width="540" height="960">
+      <img src="img/candycall-1.jpg" alt="A Candy Call round against Taffy, with popped candies faded at the front of both lines" width="540" height="960">
       <img src="img/candycall-2.jpg" alt="Tricky mode: filling five places from a tray of candy jars" width="540" height="960">
     </div>
   </section>
@@ -143,11 +151,12 @@
       <div class="name"><img src="img/tapandchip.png" alt="" width="256" height="256"><h2>Tap &amp; Chip</h2></div>
       <p class="tag">Tap a block, watch it fly, clear the whole tower.</p>
       <p class="about">Every block flies the way its arrow points, unless something's in the way. Bounce blocks for combos, unlock ten challenge structures, and come back for a new tower every day.</p>
-      <p class="new"><strong>New: pick your tower's personality.</strong> Trickster secretly flips a block when you're stuck and pays 20% more stars. Angel plays no tricks.</p>
+      <p class="new"><strong>New: now on iPhone.</strong> Pick your tower's personality: Trickster secretly flips a block when you're stuck and pays 20% more stars. Angel plays no tricks.</p>
       <div class="actions">
-        <a class="btn" href="https://nihayalabs.itch.io/tap-and-chip">Play in browser</a>
+        <a class="btn" href="https://apps.apple.com/app/id6850985772">Get it on the App Store</a>
+        <a class="btn alt" href="https://nihayalabs.itch.io/tap-and-chip">Play in browser</a>
       </div>
-      <p class="small">Android version coming soon. <a href="tapandchip-privacy/">Tap &amp; Chip privacy policy</a></p>
+      <p class="small">The Android version is in testing. <a href="tapandchip-privacy/">Tap &amp; Chip privacy policy</a></p>
     </div>
     <div class="shots">
       <img src="img/tapandchip-1.jpg" alt="A tall tower of arrow blocks during a six-block combo" width="540" height="960">
@@ -177,8 +186,11 @@
       <div class="name"><img src="img/knightsandco.png" alt="" width="256" height="256"><h2>Knights &amp; Co.</h2></div>
       <p class="tag">One piece in every row, column and colour. No piece may attack another.</p>
       <p class="about">A logic puzzle with chess pieces. Knights, Kings and Bishops each follow their own rule, and every puzzle has exactly one solution, so you never need to guess. There are 500 levels, a new puzzle every day, and short lessons to get you started.</p>
-      <p class="new"><strong>Coming soon.</strong> Knights &amp; Co. is being tested now.</p>
-      <p class="small"><a href="knightsandco-privacy/">Knights &amp; Co. privacy policy</a></p>
+      <p class="new"><strong>New: out now on iPhone.</strong> Free to play, and no ads while you solve a puzzle unless you choose to watch one for an extra hint.</p>
+      <div class="actions">
+        <a class="btn" href="https://apps.apple.com/app/id6850749469">Get it on the App Store</a>
+      </div>
+      <p class="small">The Android version is in testing. <a href="knightsandco-privacy/">Knights &amp; Co. privacy policy</a></p>
     </div>
     <div class="shots">
       <img src="img/knightsandco-1.jpg" alt="A Knights puzzle with four knights placed and dots on the squares they attack" width="540" height="960">
@@ -186,9 +198,48 @@
     </div>
   </section>
 
+  <section class="app" id="noplusone">
+    <div>
+      <div class="name"><img src="img/noplusone.png" alt="" width="256" height="256"><h2>No Plus One</h2><span class="proto">Prototype</span></div>
+      <p class="tag">Funny animated cards for single life.</p>
+      <p class="about">Pose with a croissant, a cat or a bowl of ramen as your plus one, or pick a phrase and let the character say it. Save your card as a picture or a video. No sign-up, and your photo stays on your device.</p>
+      <p class="new"><strong>New: Solo achievements.</strong> 30 badges for the small wins of single life, with a new one opening every day from 1 January.</p>
+      <div class="actions">
+        <a class="btn" href="https://no-plus-one.pages.dev/">Make a card</a>
+      </div>
+      <p class="small">An early version, still changing. Works in your browser, on a phone or a computer.</p>
+    </div>
+    <div class="shots">
+      <img src="img/noplusone-1.jpg" alt="A photo card reading Taken. By a croissant, with a drawn portrait and a smiling croissant" width="540" height="960">
+      <img src="img/noplusone-2.jpg" alt="A word card with a laundry basket: I separate from exes, not colors" width="540" height="960">
+    </div>
+  </section>
+
+  <section class="app" id="oopsdoomsday">
+    <div>
+      <div class="name"><img src="img/oopsdoomsday.png" alt="" width="256" height="256"><h2>Oops, Doomsday</h2><span class="proto">Prototype</span></div>
+      <p class="tag">Win Best Village by Sunday. Try not to end the world.</p>
+      <p class="about">A tiny pixel game about bad shortcuts. Each day brings Pip a problem and three ways to deal with it. The risky ones impress the judges. There are six endings to find and a new week every day, the same for everyone.</p>
+      <p class="new"><strong>New: your week as a comic.</strong> Finish a week and share a picture of everything that went wrong.</p>
+      <div class="actions">
+        <a class="btn" href="https://nihayalabs-doomsday.pages.dev/?from=site">Play in browser</a>
+        <a class="btn alt" href="https://nihayalabs-doomsday.pages.dev/si?from=site" lang="si">සිංහලෙන් සෙල්ලම් කරන්න</a>
+      </div>
+      <p class="small">An early version, still changing. In English and Sinhala.</p>
+    </div>
+    <div class="shots">
+      <img src="img/oopsdoomsday-1.jpg" alt="Monday: the gardens are dead, with three choices and the points each one gives" width="540" height="960">
+      <img src="img/oopsdoomsday-2.jpg" alt="Tuesday: a giant cabbage with a face in the village, and lamps shining on the cabbages" width="540" height="960">
+    </div>
+  </section>
+
   <section class="next" id="next">
     <h2>What's coming next</h2>
-    <p>Tap &amp; Chip and Knights &amp; Co. are being tested on Android now. We're also asking whether people would use a tool that checks your database backups really restore. <a href="backup-check-waitlist/">See the idea and join the waitlist</a>.</p>
+    <ul>
+      <li><strong>Tap &amp; Chip and Knights &amp; Co. on Android.</strong> Both are being tested now. Knights &amp; Co. is also trying out Mixed boards: 100 new levels with different pieces on the same board.</li>
+      <li><strong>First Hold.</strong> A shared booking board for small video crews, so two shoots never take the same camera. <a href="https://first-hold.first-hold.workers.dev/?ref=site">Try the demo and join the waitlist</a>.</li>
+      <li><strong>Backup Check.</strong> An idea for a tool that checks your database backups really restore. We'll build it if enough people want it. <a href="backup-check-waitlist/?source=site">See the idea and join the waitlist</a>.</li>
+    </ul>
   </section>
 </main>
 
