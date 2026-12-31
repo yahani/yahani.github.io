@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NihayaLabs: fun games and handy apps from Sri Lanka</title>
-<meta name="description" content="NihayaLabs is a tiny indie studio in Sri Lanka making fun games and handy everyday apps: Candy Call, Tap &amp; Chip, Knights &amp; Co., Oops, Doomsday, No Plus One and OwlCheck. All free.">
+<meta name="description" content="NihayaLabs is a tiny indie studio in Sri Lanka making fun games and handy everyday apps: Candy Call, Tap &amp; Chip, Knights &amp; Co., One Small Thing, Oops, Doomsday, No Plus One and OwlCheck. All free.">
 <meta name="theme-color" content="#2EC4B6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://yahani.github.io/">
@@ -38,18 +38,18 @@
   a { color: var(--link); }
   a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; box-shadow: 0 0 0 3px var(--navy); }
 
-  /* Hero: tiles like the logo's, one per app, the last one yellow and tilted. Teal in light and dark. */
+  /* Hero: tiles like the logo's, one per app, then a yellow tilted one for what's next. Teal in light and dark. */
   .hero { background: var(--teal); color: var(--navy); padding: 28px 0 64px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
   .brand svg { width: 34px; height: 34px; }
   .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; margin-top: 44px; }
   .hero h1 { font-size: clamp(36px, 5.6vw, 60px); font-weight: 700; }
   .hero p { margin-top: 18px; font-size: 19px; font-weight: 500; max-width: 30em; }
-  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 460px; justify-self: center; }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 500px; justify-self: center; }
   .tile { aspect-ratio: 1; border-radius: 25%; background: #fff; color: var(--navy); text-decoration: none;
-          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-          font-weight: 700; font-size: 15px; line-height: 1.2; text-align: center; transition: transform .2s ease; }
-  .tile img { width: 50%; height: auto; border-radius: 22%; display: block; }
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+          font-weight: 700; font-size: 14px; line-height: 1.2; text-align: center; transition: transform .2s ease; }
+  .tile img { width: 44%; height: auto; border-radius: 22%; display: block; }
   .tile.more { background: var(--yellow); transform: rotate(18deg); }
   @media (hover: hover) { .tile:hover { transform: translateY(-4px); } .tile.more:hover { transform: rotate(0); } }
 
@@ -77,6 +77,7 @@
   #knightsandco { --shots: #A9DCCB; }
   #noplusone  { --shots: #F2C9BC; }
   #oopsdoomsday { --shots: #CDB4D6; }
+  #onesmallthing { --shots: #A9BEDB; }
 
   .next { padding: 64px 0; scroll-margin-top: 0; }
   .next h2 { font-size: 28px; }
@@ -92,8 +93,8 @@
   @media (max-width: 800px) {
     .hero { padding-bottom: 52px; }
     .hero-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 32px; }
-    .tiles { max-width: 380px; gap: 12px; }
-    .tile { font-size: 13px; gap: 6px; }
+    .tiles { max-width: 420px; gap: 8px; }
+    .tile { font-size: clamp(10.5px, 3vw, 13px); gap: 5px; }
     .app { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
     .app:nth-of-type(even) .shots { order: 0; }
     .shots { padding: 16px; gap: 12px; border-radius: 28px; }
@@ -118,9 +119,11 @@
         <a class="tile" href="#candycall"><img src="img/candycall.png" alt="" width="256" height="256">Candy Call</a>
         <a class="tile" href="#tapandchip"><img src="img/tapandchip.png" alt="" width="256" height="256">Tap &amp; Chip</a>
         <a class="tile" href="#owlcheck"><img src="img/owlcheck.png" alt="" width="256" height="256">OwlCheck</a>
-        <a class="tile" href="#knightsandco"><img src="img/knightsandco.png" alt="" width="256" height="256">Knights &amp; Co.</a>
+        <a class="tile" href="#knightsandco"><img src="img/knightsandco.png" alt="" width="256" height="256">Knights<br>&amp; Co.</a>
         <a class="tile" href="#noplusone"><img src="img/noplusone.png" alt="" width="256" height="256">No Plus One</a>
-        <a class="tile more" href="#oopsdoomsday"><img src="img/oopsdoomsday.png" alt="" width="256" height="256">Oops,<br>Doomsday</a>
+        <a class="tile" href="#oopsdoomsday"><img src="img/oopsdoomsday.png" alt="" width="256" height="256">Oops,<br>Doomsday</a>
+        <a class="tile" href="#onesmallthing"><img src="img/onesmallthing.png" alt="" width="256" height="256">One Small<br>Thing</a>
+        <a class="tile more" href="#next">What's<br>next</a>
       </nav>
     </div>
   </div>
@@ -230,6 +233,23 @@
     <div class="shots">
       <img src="img/oopsdoomsday-1.jpg" alt="Monday: the gardens are dead, with three choices and the points each one gives" width="540" height="960">
       <img src="img/oopsdoomsday-2.jpg" alt="Tuesday: a giant cabbage with a face in the village, and lamps shining on the cabbages" width="540" height="960">
+    </div>
+  </section>
+
+  <section class="app" id="onesmallthing">
+    <div>
+      <div class="name"><img src="img/onesmallthing.png" alt="" width="256" height="256"><h2>One Small Thing</h2><span class="proto">Prototype</span></div>
+      <p class="tag">In twelve seconds the world ends. Rewind the night and change it.</p>
+      <p class="about">A dark 3D puzzle about a sleeping cat, a mug of coffee and the end of the world. Watch how one accident leads to the next, rewind, change up to three things and try again. There are two rooms, each with five endings, and only one saves everyone. And who is that on the roof?</p>
+      <p class="new"><strong>New: your disasters as a comic.</strong> Save the world, then share a picture of all the times you didn't.</p>
+      <div class="actions">
+        <a class="btn" href="https://nihayalabs-doomsday.pages.dev/room?from=site">Play in browser</a>
+      </div>
+      <p class="small">An early version, still changing. Works on a phone or a computer, and it's best with sound.</p>
+    </div>
+    <div class="shots">
+      <img src="img/onesmallthing-1.jpg" alt="A cat on a desk at night, knocking a red mug towards a control panel" width="540" height="960">
+      <img src="img/onesmallthing-2.jpg" alt="The cat looks out at a red sky behind the reactor, while somebody stands on a roof" width="540" height="960">
     </div>
   </section>
 
